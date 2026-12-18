@@ -68,7 +68,7 @@
             android:paddingHorizontal="3dp"
             android:orientation="vertical">
 
-            <!-- Row 1: Status | Device Model | Service (Default: Disconnected / ---) -->
+            <!-- Row 1: Status | Device Model | Service -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -257,7 +257,7 @@
                     android:padding="3dp" />
             </LinearLayout>
 
-            <!-- Country / PLMN Banner (Default: ---) -->
+            <!-- Country and PLMN Banner -->
             <TextView
                 android:id="@+id/tvPlmn"
                 android:layout_width="match_parent"
@@ -270,7 +270,7 @@
                 android:gravity="center"
                 android:padding="3dp" />
 
-            <!-- Band Info Bar (Default: Band: --) -->
+            <!-- Band Info Bar -->
             <TextView
                 android:id="@+id/tvBandBanner"
                 android:layout_width="match_parent"
@@ -442,7 +442,7 @@
                     android:gravity="center" />
             </LinearLayout>
 
-            <!-- 4G-RSRP Row -->
+            <!-- 4G RSRP Row -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="28dp"
@@ -503,7 +503,7 @@
                     android:gravity="center" />
             </LinearLayout>
 
-            <!-- 4G-RSRQ Row -->
+            <!-- 4G RSRQ Row -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="28dp"
@@ -564,7 +564,7 @@
                     android:gravity="center" />
             </LinearLayout>
 
-            <!-- 4G-SINR Row -->
+            <!-- 4G SINR Row -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="28dp"
@@ -625,7 +625,7 @@
                     android:gravity="center" />
             </LinearLayout>
 
-            <!-- Bandwidth & Frequency Table -->
+            <!-- Bandwidth and Frequency Table -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
