@@ -5,24 +5,27 @@ import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.text.InputType
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import org.json.JSONObject
 import java.io.OutputStreamWriter
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
+import java.util.regex.Pattern
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var etRouterIp: EditText
     private lateinit var tvStatus: TextView
+    private lateinit var tvModel: TextView
     private lateinit var tvOperator: TextView
     private lateinit var tvPci: TextView
     private lateinit var tvCellId: TextView
     private lateinit var tvTac: TextView
     private lateinit var tvEnbid: TextView
+    private lateinit var tvPlmn: TextView
     private lateinit var tvBandBanner: TextView
     private lateinit var tvWanIp: TextView
     private lateinit var tvDnsIp: TextView
@@ -51,6 +54,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvSinrPct: TextView
 
     private var sessionCookie: String = ""
+    private var savedUser: String = "admin"
+    private var savedPass: String = ""
     private val executor = Executors.newSingleThreadExecutor()
     private val handler = Handler(Looper.getMainLooper())
     private var isMonitoring = true
@@ -60,13 +65,14 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         bindViews()
+        resetAllToDisconnected()
 
         findViewById<Button>(R.id.btnLogin).setOnClickListener { showLoginDialog() }
         findViewById<Button>(R.id.btnAuto).setOnClickListener { setNetworkMode("0") }
         findViewById<Button>(R.id.btn4G).setOnClickListener { setNetworkMode("3") }
         findViewById<Button>(R.id.btn3G).setOnClickListener { setNetworkMode("2") }
         findViewById<Button>(R.id.btnBandLock).setOnClickListener { showBandLockDialog() }
-        findViewById<Button>(R.id.btnRefresh).setOnClickListener { fetchSignalData() }
+        findViewById<Button>(R.id.btnRefresh).setOnClickListener { fetchRouterRealData() }
 
         startMonitoringLoop()
     }
@@ -74,11 +80,13 @@ class MainActivity : AppCompatActivity() {
     private fun bindViews() {
         etRouterIp = findViewById(R.id.etRouterIp)
         tvStatus = findViewById(R.id.tvStatus)
+        tvModel = findViewById(R.id.tvModel)
         tvOperator = findViewById(R.id.tvOperator)
         tvPci = findViewById(R.id.tvPci)
         tvCellId = findViewById(R.id.tvCellId)
         tvTac = findViewById(R.id.tvTac)
         tvEnbid = findViewById(R.id.tvEnbid)
+        tvPlmn = findViewById(R.id.tvPlmn)
         tvBandBanner = findViewById(R.id.tvBandBanner)
         tvWanIp = findViewById(R.id.tvWanIp)
         tvDnsIp = findViewById(R.id.tvDnsIp)
@@ -105,6 +113,55 @@ class MainActivity : AppCompatActivity() {
         tvSinr = findViewById(R.id.tvSinr)
         tvSinrEval = findViewById(R.id.tvSinrEval)
         tvSinrPct = findViewById(R.id.tvSinrPct)
+    }
+
+    private fun resetAllToDisconnected() {
+        tvStatus.text = "Disconnected"
+        tvStatus.setBackgroundColor(Color.parseColor("#FF0000"))
+        tvStatus.setTextColor(Color.WHITE)
+
+        tvModel.text = "---"
+        tvModel.setBackgroundColor(Color.parseColor("#333333"))
+        tvOperator.text = "---"
+        tvOperator.setBackgroundColor(Color.parseColor("#333333"))
+        tvOperator.setTextColor(Color.WHITE)
+
+        tvPci.text = "---"
+        tvCellId.text = "---"
+        tvTac.text = "---"
+        tvEnbid.text = "---/--"
+
+        tvPlmn.text = "---"
+        tvPlmn.setBackgroundColor(Color.parseColor("#222222"))
+        tvPlmn.setTextColor(Color.parseColor("#888888"))
+
+        tvBandBanner.text = "Band: --"
+        tvBandBanner.setBackgroundColor(Color.parseColor("#333333"))
+        tvBandBanner.setTextColor(Color.parseColor("#888888"))
+
+        tvWanIp.text = "WAN IPv4 : 0.0.0.0"
+        tvDnsIp.text = "DNS IPv4 : 0.0.0.0   0.0.0.0"
+        tvDlBw.text = "-- MHz"
+        tvDlBw.setBackgroundColor(Color.parseColor("#333333"))
+        tvUlBw.text = "-- MHz"
+        tvUlBw.setBackgroundColor(Color.parseColor("#333333"))
+        tvEarfcn.text = "DL: ----  UL: ----"
+        tvEarfcn.setBackgroundColor(Color.parseColor("#333333"))
+
+        resetMetric(pbRssi, tvRssi, tvRssiEval, tvRssiPct, "dBm")
+        resetMetric(pbRsrp, tvRsrp, tvRsrpEval, tvRsrpPct, "dBm")
+        resetMetric(pbRsrq, tvRsrq, tvRsrqEval, tvRsrqPct, "dB")
+        resetMetric(pbSinr, tvSinr, tvSinrEval, tvSinrPct, "dB")
+    }
+
+    private fun resetMetric(pb: ProgressBar, tvVal: TextView, tvEval: TextView, tvPct: TextView, unit: String) {
+        pb.progress = 0
+        pb.progressTintList = ColorStateList.valueOf(Color.parseColor("#555555"))
+        tvVal.text = "-- $unit"
+        tvEval.text = "---"
+        tvEval.setTextColor(Color.parseColor("#888888"))
+        tvPct.text = "0%"
+        tvPct.setTextColor(Color.parseColor("#888888"))
     }
 
     private fun updateSignalMetric(
@@ -135,14 +192,36 @@ class MainActivity : AppCompatActivity() {
         tvPct.setTextColor(color)
     }
 
+    // Username တစ်ကွက် + Password တစ်ကွက် Login Dialog
     private fun showLoginDialog() {
-        val input = EditText(this)
-        input.hint = "Admin Password (default: admin)"
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(48, 24, 48, 12)
+        }
+
+        val etUser = EditText(this).apply {
+            hint = "Username (e.g. admin)"
+            setText(savedUser)
+            isSingleLine = true
+        }
+
+        val etPass = EditText(this).apply {
+            hint = "Password"
+            setText(savedPass)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            isSingleLine = true
+        }
+
+        layout.addView(etUser)
+        layout.addView(etPass)
+
         AlertDialog.Builder(this)
-            .setTitle("D-Link DWR-M920 Login")
-            .setView(input)
+            .setTitle("Router Login (DWR-M920)")
+            .setView(layout)
             .setPositiveButton("Login") { _, _ ->
-                loginToRouter("admin", input.text.toString())
+                savedUser = etUser.text.toString().trim()
+                savedPass = etPass.text.toString()
+                loginToRouter(savedUser, savedPass)
             }
             .setNegativeButton("Cancel", null)
             .show()
@@ -154,7 +233,7 @@ class MainActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle("LTE Band Lock")
             .setItems(bands) { _, which ->
-                setBandLock(bandValues[which])
+                sendPostCommand("/boafrm/formLteBandLock", "lte_band=${bandValues[which]}")
             }
             .show()
     }
@@ -163,21 +242,37 @@ class MainActivity : AppCompatActivity() {
         val baseUrl = etRouterIp.text.toString().trimEnd('/')
         executor.execute {
             try {
+                // D-Link BOA Login Endpoint
                 val url = URL("$baseUrl/boafrm/formLogin")
                 val conn = url.openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.doOutput = true
                 conn.instanceFollowRedirects = false
-                OutputStreamWriter(conn.outputStream).use {
-                    it.write("username=$user&password=$pass&submit.htm?login.htm=Send")
-                }
+                conn.connectTimeout = 3000
+                conn.readTimeout = 3000
+
+                val body = "username=$user&password=$pass&submit.htm?login.htm=Send"
+                OutputStreamWriter(conn.outputStream).use { it.write(body) }
+
                 val cookies = conn.headerFields["Set-Cookie"]
                 if (!cookies.isNullOrEmpty()) {
                     sessionCookie = cookies.joinToString("; ")
                 }
-                handler.post { Toast.makeText(this, "Logged In", Toast.LENGTH_SHORT).show() }
+                val code = conn.responseCode
+
+                handler.post {
+                    if (code in 200..302) {
+                        Toast.makeText(this, "Login Request Sent ($code)", Toast.LENGTH_SHORT).show()
+                        fetchRouterRealData()
+                    } else {
+                        Toast.makeText(this, "Login Failed: HTTP $code", Toast.LENGTH_SHORT).show()
+                    }
+                }
             } catch (e: Exception) {
-                handler.post { Toast.makeText(this, "Login Error: ${e.message}", Toast.LENGTH_SHORT).show() }
+                handler.post {
+                    resetAllToDisconnected()
+                    Toast.makeText(this, "Connection Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
@@ -185,73 +280,123 @@ class MainActivity : AppCompatActivity() {
     private fun startMonitoringLoop() {
         handler.post(object : Runnable {
             override fun run() {
-                if (isMonitoring) fetchSignalData()
-                handler.postDelayed(this, 2000)
+                if (isMonitoring) fetchRouterRealData()
+                handler.postDelayed(this, 3000)
             }
         })
     }
 
-    private fun fetchSignalData() {
+    private fun fetchRouterRealData() {
         val baseUrl = etRouterIp.text.toString().trimEnd('/')
         executor.execute {
             try {
-                val url = URL("$baseUrl/cgi-bin/get_lte_status.cgi")
-                val conn = url.openConnection() as HttpURLConnection
-                conn.requestMethod = "GET"
-                if (sessionCookie.isNotEmpty()) conn.setRequestProperty("Cookie", sessionCookie)
-                conn.connectTimeout = 1500
-                conn.readTimeout = 1500
+                // D-Link DWR-M920 Status Pages (Tries standard Realtek/D-Link endpoints)
+                val endpoints = listOf(
+                    "/status_lte.asp",
+                    "/lte_status.asp",
+                    "/status.asp",
+                    "/home.asp",
+                    "/cgi-bin/get_lte_status.cgi"
+                )
 
-                val json = JSONObject(conn.inputStream.bufferedReader().readText())
-                val cellIdLong = json.optLong("cell_id", 0L)
-                val enbId = cellIdLong / 256
-                val sectorId = cellIdLong % 256
+                var validHtml = ""
+                for (ep in endpoints) {
+                    try {
+                        val url = URL("$baseUrl$ep")
+                        val conn = url.openConnection() as HttpURLConnection
+                        conn.requestMethod = "GET"
+                        if (sessionCookie.isNotEmpty()) conn.setRequestProperty("Cookie", sessionCookie)
+                        conn.connectTimeout = 1500
+                        conn.readTimeout = 1500
+
+                        if (conn.responseCode == 200) {
+                            val text = conn.inputStream.bufferedReader().readText()
+                            if (text.contains("rsrp", true) || text.contains("sinr", true) || text.contains("DWR", true) || text.contains("wan", true)) {
+                                validHtml = text
+                                break
+                            }
+                        }
+                    } catch (_: Exception) { }
+                }
+
+                if (validHtml.isEmpty()) {
+                    throw Exception("No valid status data from router")
+                }
+
+                // Extract real values using Regex from HTML / JS variables / JSON
+                val model = extractValue(validHtml, "(?:model|device_name|Product)[\"'\\s:=]+([A-Za-z0-9-]+)") ?: "DWR-M920"
+                val operator = extractValue(validHtml, "(?:operator|spn|network_name|ISP)[\"'\\s:=]+([A-Za-z0-9\\s]+)") ?: "---"
+                val band = extractValue(validHtml, "(?:band|lte_band|cur_band)[\"'\\s:=]+([B0-9]+)") ?: "--"
+                val pci = extractValue(validHtml, "(?:pci|phy_cell_id)[\"'\\s:=]+([0-9]+)") ?: "---"
+                val cellIdStr = extractValue(validHtml, "(?:cell_id|cellid|global_cell_id)[\"'\\s:=]+([0-9A-Fa-f]+)") ?: ""
+                val tac = extractValue(validHtml, "(?:tac|lac)[\"'\\s:=]+([0-9A-Fa-f]+)") ?: "---"
+                val plmn = extractValue(validHtml, "(?:plmn|mcc_mnc)[\"'\\s:=]+([0-9]{5,6})") ?: "---"
+                val wanIp = extractValue(validHtml, "(?:wan_ip|ip_addr|wanIp)[\"'\\s:=]+([0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+)") ?: "0.0.0.0"
+
+                val rssi = extractInt(validHtml, "(?:rssi)[\"'\\s:=]+(-?[0-9]+)")
+                val rsrp = extractInt(validHtml, "(?:rsrp)[\"'\\s:=]+(-?[0-9]+)")
+                val rsrq = extractInt(validHtml, "(?:rsrq)[\"'\\s:=]+(-?[0-9]+)")
+                val sinr = extractInt(validHtml, "(?:sinr|snr)[\"'\\s:=]+(-?[0-9]+)")
+
+                val cellIdLong = cellIdStr.toLongOrNull() ?: 0L
+                val enbId = if (cellIdLong > 0) cellIdLong / 256 else 0L
+                val sectorId = if (cellIdLong > 0) cellIdLong % 256 else 0L
 
                 handler.post {
                     tvStatus.text = "Connected"
                     tvStatus.setBackgroundColor(Color.parseColor("#00FF00"))
-                    tvOperator.text = json.optString("operator", "MYTEL")
-                    tvPci.text = json.optString("pci", "---")
-                    tvCellId.text = if (cellIdLong > 0) cellIdLong.toString() else "---"
-                    tvTac.text = json.optString("tac", "---")
+                    tvStatus.setTextColor(Color.BLACK)
+
+                    tvModel.text = model.trim()
+                    tvModel.setBackgroundColor(Color.parseColor("#555555"))
+
+                    tvOperator.text = operator.trim()
+                    tvOperator.setBackgroundColor(Color.parseColor("#00FF00"))
+                    tvOperator.setTextColor(Color.BLACK)
+
+                    tvPci.text = pci
+                    tvCellId.text = if (cellIdStr.isNotEmpty()) cellIdStr else "---"
+                    tvTac.text = tac
                     tvEnbid.text = if (cellIdLong > 0) "$enbId/$sectorId" else "---/--"
 
-                    val band = json.optString("band", "--")
-                    val dlEarfcn = json.optString("dl_earfcn", "----")
-                    val ulEarfcn = json.optString("ul_earfcn", "----")
-                    tvBandBanner.text = "Band: B$band"
-                    tvEarfcn.text = "DL:$dlEarfcn  UL:$ulEarfcn"
-                    tvDlBw.text = json.optString("dl_bw", "--") + "MHz"
-                    tvUlBw.text = json.optString("ul_bw", "--") + "MHz"
+                    tvPlmn.text = if (plmn != "---") "PLMN : $plmn" else "Connected"
+                    tvPlmn.setBackgroundColor(Color.parseColor("#156064"))
+                    tvPlmn.setTextColor(Color.BLACK)
 
-                    tvWanIp.text = "WAN IPv4 : " + json.optString("wan_ip", "0.0.0.0")
-                    tvDnsIp.text = "DNS IPv4 : " + json.optString("dns1", "8.8.8.8") + "   " + json.optString("dns2", "8.8.4.4")
+                    tvBandBanner.text = if (band != "--") "Band: $band" else "Band: --"
+                    tvBandBanner.setBackgroundColor(Color.parseColor("#FFA500"))
+                    tvBandBanner.setTextColor(Color.BLACK)
 
-                    val rssi = json.optInt("rssi", -85)
-                    val rsrp = json.optInt("rsrp", -100)
-                    val rsrq = json.optInt("rsrq", -10)
-                    val sinr = json.optInt("sinr", 10)
+                    tvWanIp.text = "WAN IPv4 : $wanIp"
+                    tvDlBw.setBackgroundColor(Color.parseColor("#FFA500"))
+                    tvUlBw.setBackgroundColor(Color.parseColor("#FFA500"))
+                    tvEarfcn.setBackgroundColor(Color.parseColor("#FFA500"))
 
-                    updateSignalMetric(rssi, -113, -51, "dBm", pbRssi, tvRssi, tvRssiEval, tvRssiPct)
-                    updateSignalMetric(rsrp, -140, -44, "dBm", pbRsrp, tvRsrp, tvRsrpEval, tvRsrpPct)
-                    updateSignalMetric(rsrq, -20, -3, "dB", pbRsrq, tvRsrq, tvRsrqEval, tvRsrqPct)
-                    updateSignalMetric(sinr, -20, 30, "dB", pbSinr, tvSinr, tvSinrEval, tvSinrPct)
+                    if (rssi != null) updateSignalMetric(rssi, -113, -51, "dBm", pbRssi, tvRssi, tvRssiEval, tvRssiPct)
+                    if (rsrp != null) updateSignalMetric(rsrp, -140, -44, "dBm", pbRsrp, tvRsrp, tvRsrpEval, tvRsrpPct)
+                    if (rsrq != null) updateSignalMetric(rsrq, -20, -3, "dB", pbRsrq, tvRsrq, tvRsrqEval, tvRsrqPct)
+                    if (sinr != null) updateSignalMetric(sinr, -20, 30, "dB", pbSinr, tvSinr, tvSinrEval, tvSinrPct)
                 }
             } catch (e: Exception) {
                 handler.post {
-                    tvStatus.text = "Disconnected"
-                    tvStatus.setBackgroundColor(Color.parseColor("#FF0000"))
+                    resetAllToDisconnected()
                 }
             }
         }
     }
 
-    private fun setNetworkMode(mode: String) {
-        sendPostCommand("/boafrm/formLteSet", "network_mode=$mode")
+    private fun extractValue(source: String, regex: String): String? {
+        val matcher = Pattern.compile(regex, Pattern.CASE_INSENSITIVE).matcher(source)
+        return if (matcher.find()) matcher.group(1) else null
     }
 
-    private fun setBandLock(bandMask: String) {
-        sendPostCommand("/boafrm/formLteBandLock", "lte_band=$bandMask")
+    private fun extractInt(source: String, regex: String): Int? {
+        val str = extractValue(source, regex) ?: return null
+        return str.toIntOrNull()
+    }
+
+    private fun setNetworkMode(mode: String) {
+        sendPostCommand("/boafrm/formLteSet", "network_mode=$mode")
     }
 
     private fun sendPostCommand(endpoint: String, body: String) {
@@ -265,7 +410,7 @@ class MainActivity : AppCompatActivity() {
                 if (sessionCookie.isNotEmpty()) conn.setRequestProperty("Cookie", sessionCookie)
                 OutputStreamWriter(conn.outputStream).use { it.write(body) }
                 conn.responseCode
-                handler.post { Toast.makeText(this, "Done", Toast.LENGTH_SHORT).show() }
+                handler.post { Toast.makeText(this, "Command Sent", Toast.LENGTH_SHORT).show() }
             } catch (e: Exception) {
                 handler.post { Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_SHORT).show() }
             }
