@@ -28,15 +28,15 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="http://192.168.0"
+            android:text="http://192.168.0.1"
             android:textColor="#FFFFFF"
-            android:textSize="16sp"
+            android:textSize="15sp"
             android:background="@null"
             android:singleLine="true" />
 
         <Button
             android:id="@+id/btnLogin"
-            android:layout_width="60dp"
+            android:layout_width="58dp"
             android:layout_height="32dp"
             android:text="Login"
             android:textSize="11sp"
@@ -68,7 +68,7 @@
             android:paddingHorizontal="3dp"
             android:orientation="vertical">
 
-            <!-- Row 1: Status | Device Model | Service -->
+            <!-- Row 1: Status | Device Model | Service (Default: Disconnected / ---) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -80,7 +80,7 @@
                     android:background="#1D5B79"
                     android:text="Status"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:gravity="center"
                     android:padding="2dp" />
                 <TextView
@@ -91,7 +91,7 @@
                     android:background="#1D5B79"
                     android:text="Device Model"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:gravity="center"
                     android:padding="2dp" />
                 <TextView
@@ -102,7 +102,7 @@
                     android:background="#1D5B79"
                     android:text="Service"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:gravity="center"
                     android:padding="2dp" />
             </LinearLayout>
@@ -117,39 +117,42 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="#00FF00"
-                    android:text="Connected"
-                    android:textColor="#000000"
-                    android:textSize="14sp"
+                    android:background="#FF0000"
+                    android:text="Disconnected"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:singleLine="true"
                     android:textStyle="bold"
                     android:gravity="center"
-                    android:padding="3dp" />
+                    android:padding="4dp" />
                 <TextView
                     android:id="@+id/tvModel"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1.1"
                     android:layout_marginStart="2dp"
-                    android:background="#555555"
-                    android:text="DWR-M920"
+                    android:background="#333333"
+                    android:text="---"
                     android:textColor="#FFFFFF"
-                    android:textSize="14sp"
+                    android:textSize="12sp"
+                    android:singleLine="true"
                     android:textStyle="bold"
                     android:gravity="center"
-                    android:padding="3dp" />
+                    android:padding="4dp" />
                 <TextView
                     android:id="@+id/tvOperator"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="2dp"
-                    android:background="#00FF00"
-                    android:text="MYTEL"
-                    android:textColor="#000000"
-                    android:textSize="14sp"
+                    android:background="#333333"
+                    android:text="---"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:singleLine="true"
                     android:textStyle="bold"
                     android:gravity="center"
-                    android:padding="3dp" />
+                    android:padding="4dp" />
             </LinearLayout>
 
             <!-- Row 2: PCI | Cell ID | TAC | eNBID/Cell -->
@@ -165,7 +168,7 @@
                     android:background="#1D5B79"
                     android:text="PCI"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:gravity="center"
                     android:padding="2dp" />
                 <TextView
@@ -176,7 +179,7 @@
                     android:background="#1D5B79"
                     android:text="Cell ID"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:gravity="center"
                     android:padding="2dp" />
                 <TextView
@@ -187,7 +190,7 @@
                     android:background="#1D5B79"
                     android:text="TAC"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:gravity="center"
                     android:padding="2dp" />
                 <TextView
@@ -198,7 +201,7 @@
                     android:background="#1D5B79"
                     android:text="eNBID/Cell"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:gravity="center"
                     android:padding="2dp" />
             </LinearLayout>
@@ -215,7 +218,7 @@
                     android:layout_weight="0.8"
                     android:text="---"
                     android:textColor="#FFFFFF"
-                    android:textSize="14sp"
+                    android:textSize="13sp"
                     android:textStyle="bold"
                     android:gravity="center"
                     android:padding="3dp" />
@@ -226,7 +229,7 @@
                     android:layout_weight="1.1"
                     android:text="---"
                     android:textColor="#FFFFFF"
-                    android:textSize="14sp"
+                    android:textSize="13sp"
                     android:textStyle="bold"
                     android:gravity="center"
                     android:padding="3dp" />
@@ -237,7 +240,7 @@
                     android:layout_weight="0.8"
                     android:text="---"
                     android:textColor="#FFFFFF"
-                    android:textSize="14sp"
+                    android:textSize="13sp"
                     android:textStyle="bold"
                     android:gravity="center"
                     android:padding="3dp" />
@@ -248,40 +251,40 @@
                     android:layout_weight="1.1"
                     android:text="---/--"
                     android:textColor="#FFFFFF"
-                    android:textSize="14sp"
+                    android:textSize="13sp"
                     android:textStyle="bold"
                     android:gravity="center"
                     android:padding="3dp" />
             </LinearLayout>
 
-            <!-- Country / PLMN Banner -->
+            <!-- Country / PLMN Banner (Default: ---) -->
             <TextView
                 android:id="@+id/tvPlmn"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#156064"
-                android:text="🇲🇲   Myanmar   41409"
-                android:textColor="#000000"
-                android:textSize="14sp"
+                android:background="#222222"
+                android:text="---"
+                android:textColor="#888888"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:gravity="center"
                 android:padding="3dp" />
 
-            <!-- Band Info Orange Bar -->
+            <!-- Band Info Bar (Default: Band: --) -->
             <TextView
                 android:id="@+id/tvBandBanner"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:background="#FFA500"
-                android:text="Band: B1 / B3"
-                android:textColor="#000000"
-                android:textSize="14sp"
+                android:background="#333333"
+                android:text="Band: --"
+                android:textColor="#888888"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:gravity="center"
                 android:padding="2dp" />
 
-            <!-- Data Usage Green Bar -->
+            <!-- Data Usage Bar -->
             <TextView
                 android:id="@+id/tvDataUsage"
                 android:layout_width="match_parent"
@@ -290,12 +293,12 @@
                 android:background="#00AA00"
                 android:text="D : 0.00MB    U : 0.00MB    T : 0.00MB"
                 android:textColor="#FFFF00"
-                android:textSize="13sp"
+                android:textSize="12sp"
                 android:textStyle="bold"
                 android:gravity="center"
                 android:padding="2dp" />
 
-            <!-- Live Speed Orange Bar -->
+            <!-- Live Speed Bar -->
             <TextView
                 android:id="@+id/tvSpeed"
                 android:layout_width="match_parent"
@@ -304,7 +307,7 @@
                 android:background="#FFA500"
                 android:text="D : 0 Kb/s  (0B⬇)        U : 0 Kb/s  (0B⬆)"
                 android:textColor="#CC0000"
-                android:textSize="13sp"
+                android:textSize="12sp"
                 android:textStyle="bold"
                 android:gravity="center"
                 android:padding="2dp" />
@@ -318,7 +321,7 @@
                 android:background="#FF0000"
                 android:text="WAN IPv4 : 0.0.0.0"
                 android:textColor="#FFFF00"
-                android:textSize="14sp"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:gravity="center"
                 android:padding="2dp" />
@@ -329,9 +332,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="#111111"
-                android:text="DNS IPv4 : 8.8.8.8   8.8.4.4"
+                android:text="DNS IPv4 : 0.0.0.0   0.0.0.0"
                 android:textColor="#FFFFFF"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 android:gravity="center"
                 android:padding="3dp" />
 
@@ -342,10 +345,11 @@
                 android:background="#4E9F3D"
                 android:orientation="horizontal">
                 <TextView
-                    android:layout_width="82dp"
+                    android:layout_width="76dp"
                     android:layout_height="match_parent"
                     android:text="4G"
                     android:textColor="#000000"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:gravity="center" />
                 <TextView
@@ -354,23 +358,26 @@
                     android:layout_weight="1"
                     android:text="Signal Strength"
                     android:textColor="#000000"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:gravity="center"
                     android:padding="3dp" />
                 <TextView
-                    android:layout_width="68dp"
+                    android:layout_width="64dp"
                     android:layout_height="match_parent"
                     android:text="Evaluation"
                     android:textColor="#000000"
-                    android:textSize="12sp"
+                    android:textSize="10sp"
+                    android:singleLine="true"
                     android:textStyle="bold"
                     android:gravity="center" />
                 <TextView
-                    android:layout_width="54dp"
+                    android:layout_width="50dp"
                     android:layout_height="match_parent"
                     android:text="Percent"
                     android:textColor="#000000"
-                    android:textSize="12sp"
+                    android:textSize="10sp"
+                    android:singleLine="true"
                     android:textStyle="bold"
                     android:gravity="center" />
             </LinearLayout>
@@ -383,11 +390,12 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
                 <TextView
-                    android:layout_width="82dp"
+                    android:layout_width="76dp"
                     android:layout_height="match_parent"
                     android:background="#1D5B79"
                     android:text="RSSI"
                     android:textColor="#FFFFFF"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:gravity="center" />
                 <FrameLayout
@@ -401,32 +409,35 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:max="100"
-                        android:progress="70"
-                        android:progressTint="#00AA00"
+                        android:progress="0"
+                        android:progressTint="#555555"
                         android:progressBackgroundTint="#222222" />
                     <TextView
                         android:id="@+id/tvRssi"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:text="-- dBm"
-                        android:textColor="#FFFF00"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
                         android:textStyle="bold"
                         android:gravity="center" />
                 </FrameLayout>
                 <TextView
                     android:id="@+id/tvRssiEval"
-                    android:layout_width="68dp"
+                    android:layout_width="64dp"
                     android:layout_height="match_parent"
-                    android:text="V.Good"
-                    android:textColor="#00FF00"
+                    android:text="---"
+                    android:textColor="#888888"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:gravity="center" />
                 <TextView
                     android:id="@+id/tvRssiPct"
-                    android:layout_width="54dp"
+                    android:layout_width="50dp"
                     android:layout_height="match_parent"
-                    android:text="70%"
-                    android:textColor="#00FF00"
+                    android:text="0%"
+                    android:textColor="#888888"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:gravity="center" />
             </LinearLayout>
@@ -439,11 +450,13 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
                 <TextView
-                    android:layout_width="82dp"
+                    android:layout_width="76dp"
                     android:layout_height="match_parent"
                     android:background="#1D5B79"
                     android:text="4G-RSRP"
                     android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:singleLine="true"
                     android:textStyle="bold"
                     android:gravity="center" />
                 <FrameLayout
@@ -457,8 +470,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:max="100"
-                        android:progress="33"
-                        android:progressTint="#FF3300"
+                        android:progress="0"
+                        android:progressTint="#555555"
                         android:progressBackgroundTint="#222222" />
                     <TextView
                         android:id="@+id/tvRsrp"
@@ -466,23 +479,26 @@
                         android:layout_height="match_parent"
                         android:text="-- dBm"
                         android:textColor="#FFFFFF"
+                        android:textSize="12sp"
                         android:textStyle="bold"
                         android:gravity="center" />
                 </FrameLayout>
                 <TextView
                     android:id="@+id/tvRsrpEval"
-                    android:layout_width="68dp"
+                    android:layout_width="64dp"
                     android:layout_height="match_parent"
-                    android:text="Weak"
-                    android:textColor="#FF4444"
+                    android:text="---"
+                    android:textColor="#888888"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:gravity="center" />
                 <TextView
                     android:id="@+id/tvRsrpPct"
-                    android:layout_width="54dp"
+                    android:layout_width="50dp"
                     android:layout_height="match_parent"
-                    android:text="33%"
-                    android:textColor="#FF4444"
+                    android:text="0%"
+                    android:textColor="#888888"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:gravity="center" />
             </LinearLayout>
@@ -495,11 +511,13 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
                 <TextView
-                    android:layout_width="82dp"
+                    android:layout_width="76dp"
                     android:layout_height="match_parent"
                     android:background="#1D5B79"
                     android:text="4G-RSRQ"
                     android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:singleLine="true"
                     android:textStyle="bold"
                     android:gravity="center" />
                 <FrameLayout
@@ -513,8 +531,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:max="100"
-                        android:progress="74"
-                        android:progressTint="#FFA500"
+                        android:progress="0"
+                        android:progressTint="#555555"
                         android:progressBackgroundTint="#222222" />
                     <TextView
                         android:id="@+id/tvRsrq"
@@ -522,23 +540,26 @@
                         android:layout_height="match_parent"
                         android:text="-- dB"
                         android:textColor="#FFFFFF"
+                        android:textSize="12sp"
                         android:textStyle="bold"
                         android:gravity="center" />
                 </FrameLayout>
                 <TextView
                     android:id="@+id/tvRsrqEval"
-                    android:layout_width="68dp"
+                    android:layout_width="64dp"
                     android:layout_height="match_parent"
-                    android:text="Good"
-                    android:textColor="#FFA500"
+                    android:text="---"
+                    android:textColor="#888888"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:gravity="center" />
                 <TextView
                     android:id="@+id/tvRsrqPct"
-                    android:layout_width="54dp"
+                    android:layout_width="50dp"
                     android:layout_height="match_parent"
-                    android:text="74%"
-                    android:textColor="#FFA500"
+                    android:text="0%"
+                    android:textColor="#888888"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:gravity="center" />
             </LinearLayout>
@@ -551,11 +572,13 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
                 <TextView
-                    android:layout_width="82dp"
+                    android:layout_width="76dp"
                     android:layout_height="match_parent"
                     android:background="#1D5B79"
                     android:text="4G-SINR"
                     android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:singleLine="true"
                     android:textStyle="bold"
                     android:gravity="center" />
                 <FrameLayout
@@ -569,8 +592,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:max="100"
-                        android:progress="56"
-                        android:progressTint="#FFA500"
+                        android:progress="0"
+                        android:progressTint="#555555"
                         android:progressBackgroundTint="#222222" />
                     <TextView
                         android:id="@+id/tvSinr"
@@ -578,23 +601,26 @@
                         android:layout_height="match_parent"
                         android:text="-- dB"
                         android:textColor="#FFFFFF"
+                        android:textSize="12sp"
                         android:textStyle="bold"
                         android:gravity="center" />
                 </FrameLayout>
                 <TextView
                     android:id="@+id/tvSinrEval"
-                    android:layout_width="68dp"
+                    android:layout_width="64dp"
                     android:layout_height="match_parent"
-                    android:text="Midlde"
-                    android:textColor="#FFA500"
+                    android:text="---"
+                    android:textColor="#888888"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:gravity="center" />
                 <TextView
                     android:id="@+id/tvSinrPct"
-                    android:layout_width="54dp"
+                    android:layout_width="50dp"
                     android:layout_height="match_parent"
-                    android:text="56%"
-                    android:textColor="#FFA500"
+                    android:text="0%"
+                    android:textColor="#888888"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:gravity="center" />
             </LinearLayout>
@@ -606,12 +632,12 @@
                 android:layout_marginTop="4dp"
                 android:orientation="horizontal">
                 <TextView
-                    android:layout_width="82dp"
+                    android:layout_width="76dp"
                     android:layout_height="wrap_content"
                     android:background="#1D5B79"
                     android:text="4G-DL BW"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:gravity="center"
                     android:padding="4dp" />
@@ -620,20 +646,21 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="#FFA500"
+                    android:background="#333333"
                     android:text="-- MHz"
                     android:textColor="#FFFFFF"
+                    android:textSize="12sp"
                     android:textStyle="bold"
                     android:gravity="center"
                     android:padding="4dp" />
                 <TextView
-                    android:layout_width="82dp"
+                    android:layout_width="76dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="2dp"
                     android:background="#1D5B79"
                     android:text="4G-UL BW"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:gravity="center"
                     android:padding="4dp" />
@@ -642,9 +669,10 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="#FFA500"
+                    android:background="#333333"
                     android:text="-- MHz"
                     android:textColor="#FFFFFF"
+                    android:textSize="12sp"
                     android:textStyle="bold"
                     android:gravity="center"
                     android:padding="4dp" />
@@ -657,12 +685,12 @@
                 android:layout_marginTop="2dp"
                 android:orientation="horizontal">
                 <TextView
-                    android:layout_width="82dp"
+                    android:layout_width="76dp"
                     android:layout_height="match_parent"
                     android:background="#1D5B79"
                     android:text="4G-\nEARFCN"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:gravity="center"
                     android:padding="2dp" />
@@ -672,9 +700,10 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:layout_marginStart="2dp"
-                    android:background="#FFA500"
+                    android:background="#333333"
                     android:text="DL: ----  UL: ----"
                     android:textColor="#FFFFFF"
+                    android:textSize="12sp"
                     android:textStyle="bold"
                     android:gravity="center" />
             </LinearLayout>
@@ -686,7 +715,7 @@
                 android:layout_marginTop="8dp"
                 android:text="───── Connection Settings ─────"
                 android:textColor="#FF0000"
-                android:textSize="17sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
                 android:gravity="center" />
 
@@ -702,49 +731,59 @@
                     android:id="@+id/btnBandLock"
                     android:layout_width="wrap_content"
                     android:layout_height="36dp"
+                    android:paddingHorizontal="6dp"
                     android:text="Band Lock"
-                    android:textSize="12sp"
+                    android:textSize="10sp"
+                    android:singleLine="true"
                     android:backgroundTint="#113311"
                     android:textColor="#00FF00" />
 
                 <Button
                     android:id="@+id/btnAuto"
-                    android:layout_width="62dp"
+                    android:layout_width="54dp"
                     android:layout_height="36dp"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="3dp"
+                    android:paddingHorizontal="2dp"
                     android:text="Auto"
-                    android:textSize="12sp"
+                    android:textSize="10sp"
+                    android:singleLine="true"
                     android:backgroundTint="#333333"
                     android:textColor="#FFFFFF" />
 
                 <Button
                     android:id="@+id/btn4G"
-                    android:layout_width="52dp"
+                    android:layout_width="46dp"
                     android:layout_height="36dp"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="3dp"
+                    android:paddingHorizontal="2dp"
                     android:text="4G"
-                    android:textSize="12sp"
+                    android:textSize="10sp"
+                    android:singleLine="true"
                     android:textStyle="bold"
                     android:backgroundTint="#DDDDDD"
                     android:textColor="#000000" />
 
                 <Button
                     android:id="@+id/btn3G"
-                    android:layout_width="52dp"
+                    android:layout_width="46dp"
                     android:layout_height="36dp"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="3dp"
+                    android:paddingHorizontal="2dp"
                     android:text="3G"
-                    android:textSize="12sp"
+                    android:textSize="10sp"
+                    android:singleLine="true"
                     android:backgroundTint="#333333"
                     android:textColor="#FFFFFF" />
 
                 <Button
                     android:id="@+id/btnRefresh"
-                    android:layout_width="66dp"
+                    android:layout_width="56dp"
                     android:layout_height="36dp"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="3dp"
+                    android:paddingHorizontal="2dp"
                     android:text="Done"
-                    android:textSize="12sp"
+                    android:textSize="10sp"
+                    android:singleLine="true"
                     android:backgroundTint="#00AA00"
                     android:textColor="#000000" />
             </LinearLayout>
